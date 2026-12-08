@@ -1,0 +1,9 @@
+Package: com.borissandro.fakecall15
+Name: FakeCall15
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Initial rootless scaffold for a simulated incoming-call tweak.
+Maintainer: borissandro23-sys
+Author: borissandro23-sys
+Section: Tweaks
+Depends: mobilesubstrate
