@@ -1,21 +1,30 @@
 # FakeCall15
 
-A rootless Theos tweak scaffold targeting iOS 15 and arm64 devices.
+A rootless Theos tweak scaffold for iOS 15+ (arm64).
 
-## Current state
+## Current functionality
 
-- Builds a minimal SpringBoard-injected tweak package.
-- Uses the rootless package layout for Dopamine.
-- Logs a message when the tweak is loaded.
+- Injects into SpringBoard.
+- Displays a full-screen **demo-only** incoming-call screen when triggered.
+- The demo screen has Answer and Decline controls. Answer changes the demo state; ending or declining closes the screen.
+- It does not place, answer, or interfere with real phone calls.
 
-This is only the project skeleton. It does **not** display or simulate an incoming call yet.
+## Trigger
+
+From a terminal on the jailbroken device, send the Darwin notification:
+
+```sh
+notifyutil -p com.borissandro.fakecall15/show
+```
+
+If `notifyutil` is unavailable, install the package that provides it or trigger the same Darwin notification from another local tool.
 
 ## Build
 
-The GitHub Actions workflow in `.github/workflows/build.yml` builds the Debian package and uploads it as the `FakeCall15-rootless` artifact.
+Pushes to `main` run the GitHub Actions workflow. Download the `FakeCall15-rootless` artifact from the successful run.
 
 ## Target
 
 - iOS 15.0+
 - arm64
-- Rootless jailbreak
+- Rootless jailbreak (Dopamine)
