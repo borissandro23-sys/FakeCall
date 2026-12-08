@@ -7,9 +7,9 @@ include $(THEOS)/makefiles/common.mk
 TWEAK_NAME := FakeCall15
 FakeCall15_FILES := Tweak.xm
 FakeCall15_CFLAGS := -fobjc-arc
-FakeCall15_FRAMEWORKS := Foundation
+FakeCall15_FRAMEWORKS := Foundation UIKit
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 
 after-install::
-	@echo "FakeCall15 installed. Restart SpringBoard to load the tweak."
+	@echo "FakeCall15 installed. Respring to load the tweak."
